@@ -1,7 +1,5 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../models/article_model.dart';
-import '../services/news_service.dart';
 import 'news_tile.dart';
 
 

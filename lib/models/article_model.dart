@@ -1,7 +1,7 @@
 class ArticleModel {
-  final String title;
-  final String? image;
-  final String? subTitle;
+   final String title;
+   final String? image;
+   final String? subTitle;
   //final Source? source;
 
    ArticleModel({
@@ -10,11 +10,15 @@ class ArticleModel {
      this.subTitle,
      //this.source,
   });
+
+   factory ArticleModel.fromJson(Map<String, dynamic> json){
+     return ArticleModel(
+       title: json['title'],
+       image: json['urlToImage'],
+       subTitle: json['description'],
+     );
+
+   }
 }
 
-class Source {
-  final String id;
-  final String name;
 
-  const Source({required this.id, required this.name});
-}
