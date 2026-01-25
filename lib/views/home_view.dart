@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/components/news_list_view.dart';
 import '../components/categories_list_view.dart';
+import '../components/news_list_view_builder.dart';
 
 
 class HomeView extends StatelessWidget {
@@ -33,14 +33,14 @@ class HomeView extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: CategoriesListView(),
+              child: const CategoriesListView(),
             ),
             SliverToBoxAdapter(
-              child: SizedBox(
+              child: const SizedBox(
                 height: 16,
               ),
             ),
-            const NewsListView(),
+             NewsListViewBuilder(),
           ],
         ),
       )

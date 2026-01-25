@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import '../models/article_model.dart';
 
 class NewsTile extends StatelessWidget {
-  const NewsTile({super.key});
+  const NewsTile({super.key, required this.article});
+  final ArticleModel article;
 
   @override
   Widget build(BuildContext context) {
@@ -9,7 +11,7 @@ class NewsTile extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
-          child: Image.asset('assets/technology.jpeg',
+          child: Image.network(article.image ?? 'https://s.hdnux.com/photos/01/57/51/55/29268832/5/rawImage.jpg',
             height: 240,
             width: double.infinity,
             fit: BoxFit.cover,
@@ -18,7 +20,7 @@ class NewsTile extends StatelessWidget {
         const SizedBox(
           height:12 ,
         ),
-        Text('dhdsfjhadfkjahdfklldjfladflsdjldjdflgjdslajksdfdfasdjhfksjdfhaskdfhaslkdfhlkasdjflkashdfkasdhflaksdfhaksdfhjaskldfjh',
+        Text(article.title,
           overflow: TextOverflow.ellipsis,
           maxLines: 2,
           style: TextStyle(
@@ -30,7 +32,7 @@ class NewsTile extends StatelessWidget {
         const SizedBox(
           height:6 ,
         ),
-        Text('dhdsfjhadfkjahdfklasdlkjfhaslkdhfkashdfkashdfkkasdhffdggdfgsdfgsdf',
+        Text(article.subTitle ?? 'not found',
           overflow: TextOverflow.ellipsis,
           maxLines: 1,
           style: TextStyle(
